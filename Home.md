@@ -5,8 +5,8 @@
 $ python manage.py dumpdata schedule --format=json --indent=2 --settings=django_root.settings.production > schedule.json
 $ python manage.py dumpdata civic_calendar --format=json --indent=2 --settings=django_root.settings.production > civic_calendar.json
 ``` 
-3. Copy `schedule.json` and `civic_calendar.json` to `civic_calendar2/scripts` directory and run `json_transformer.py`
-1. Use `loaddata` to import the resulting `munged_schedule_event.json` file.
+3. Copy `schedule.json` and `civic_calendar.json` to `civic_calendar2/scripts` directory, cd down to `civic_calendar2/scripts` and run `json_transformer.py`
+1. `cd` up to `django_root` and use `loaddata` to import the resulting `munged_schedule_event.json` file.
 1. Still using `civic_calendar` on live `django110` server, use Django utility `dumpdata` to export `Entity`, `Location` model data. Probably won't need to export `Jursidiction` (unless there's been a new city/town added).
 ```bash
 $ python manage.py dumpdata civic_calendar.entity --format=json --indent=2 --settings=django_root.settings.production > civic_calendar.entity.json
