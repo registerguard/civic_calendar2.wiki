@@ -1,4 +1,10 @@
 # How to update civic_calendar2 with civic_calendar data
+
+loaddata `auth.user.json`
+loaddata `entity.json` (requires search & replace)
+loaddata `location.json` (requires search & replace)
+loaddata `munged_schedule_event.json` (output of `json_transformer.py`)
+
 1. Get your `Schedule.Event`/`Civic_calendar.Meeting` house in order by first doing the `scripts/json_transformer.py` munge dance, as you may have `Entity` and/or `Location` data that references uncreated/non-existent `Schedule.Event` and/or `User`.
 1. Log in to `civic_calendar` on live `django110` server, use Django utility `dumpdata` to export full `civic_calendar` and `schedule` apps.
 ```bash
