@@ -4,7 +4,7 @@
 $ python manage.py dumpdata civic_calendar.entity --format=json --indent=2 --settings=django_root.settings.production > civic_calendar.entity.json
 $ python manage.py dumpdata civic_calendar.location --format=json --indent=2 --settings=django_root.settings.production > civic_calendar.location.json
 ```
-2. Do the munge dance as you may have `Entity` and/or `Location` data that references an uncreated `Event` and/or `User`.
+2. Do the munge dance as you may have `Entity` and/or `Location` data that references an uncreated/non-existent `Schedule.Event` and/or `User`.
 1. Search and replace `civic_calendar.entity` with `civic_calendar2.entity`.
 1. Search and replace `civic_calendar.location` with `civic_calendar2.location`.
 1. `loaddata` into your `django111` `civic_calendar2` app.
