@@ -4,7 +4,9 @@
 1. loaddata `entity.json` (requires search & replace)
 1. loaddata `location.json` (requires search & replace)
 1. loaddata `munged_schedule_event.json` (output of `json_transformer.py`)
-1. create the necessary slugs ... 
+1. create the necessary slugs (because they don't exist in `civic_calendar` ... ) After importing `Entity` fixture import, had to re-create every `slug`(!)
+
+-----
 
 1. Get your `Schedule.Event`/`Civic_calendar.Meeting` house in order by first doing the `scripts/json_transformer.py` munge dance, as you may have `Entity` and/or `Location` data that references uncreated/non-existent `Schedule.Event` and/or `User`.
 1. Log in to `civic_calendar` on live `django110` server, use Django utility `dumpdata` to export full `civic_calendar` and `schedule` apps.
