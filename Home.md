@@ -4,7 +4,17 @@
 1. loaddata `entity.json` (requires search & replace)
 1. loaddata `location.json` (requires search & replace)
 1. loaddata `munged_schedule_event.json` (output of `json_transformer.py`)
-1. create the necessary slugs (because they don't exist in `civic_calendar` ... ) After importing `Entity` fixture import, had to re-create every `slug`(!)
+1. create the necessary slugs (because they don't exist in `civic_calendar` ... )
+1. After importing `Entity` fixture import, had to re-create every `slug`(!), so ... :
+```bash
+from civic_calendar2.models import Entity
+from django.utils.text import slugify
+for e in Entity.objects.all():
+    slug = u'{0}-{1}'.format(e.jurisdiction.id, slugify(e.name))
+    e.slug = slug
+    e.save()
+    print u'{0} saved.'.format(slug)
+```
 
 -----
 
