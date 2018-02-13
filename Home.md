@@ -1,4 +1,4 @@
-_(I think this is the quick-and-dirty, first pass listing of steps, so I didn't forget.)_
+_(Coming back to this months later, I think this is the quick-and-dirty, first pass listing of steps, so I didn't forget.)_
 
 # How to update civic_calendar2 with civic_calendar data
 
