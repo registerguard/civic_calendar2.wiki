@@ -1,3 +1,5 @@
+_(I think this is the quick-and-dirty, first pass listing of steps, so I didn't forget.)_
+
 # How to update civic_calendar2 with civic_calendar data
 
 1. loaddata `auth.user.json`
@@ -17,6 +19,8 @@ for e in Entity.objects.all():
 ```
 
 -----
+
+_(And I think this is the more fleshed-out step by step down here ... )_
 
 1. Get your `Schedule.Event`/`Civic_calendar.Meeting` house in order by first doing the `scripts/json_transformer.py` munge dance, as you may have `Entity` and/or `Location` data that references uncreated/non-existent `Schedule.Event` and/or `User`.
 1. Log in to `civic_calendar` on live `django110` server, use Django utility `dumpdata` to export full `civic_calendar` and `schedule` apps.
